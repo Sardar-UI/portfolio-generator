@@ -12,10 +12,15 @@
     "interpersonal_skills": "مهارت‌های بین‌فردی"
   },
   "content": {
-    "name": "",
-    "headline": "",
-    "about": "",
-    "education": {},
+    "name": "جین دو",
+    "headline": "عنوان نمونه",
+    "about": "یک متن معرفی کوتاه.",
+    "education": {
+      "edu-1": {
+        "title": "کارشناسی رشته‌ی نمونه",
+        "institution": "دانشگاه نمونه"
+      }
+    },
     "experience": {},
     "skills": {
       "technical": [],

@@ -12,10 +12,15 @@
     "interpersonal_skills": "Compétences interpersonnelles"
   },
   "content": {
-    "name": "",
-    "headline": "",
-    "about": "",
-    "education": {},
+    "name": "Jane Doe",
+    "headline": "Titre d'exemple",
+    "about": "Une courte présentation.",
+    "education": {
+      "edu-1": {
+        "title": "Licence en études d'exemple",
+        "institution": "Université d'exemple"
+      }
+    },
     "experience": {},
     "skills": {
       "technical": [],

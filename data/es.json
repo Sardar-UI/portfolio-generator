@@ -12,10 +12,15 @@
     "interpersonal_skills": "Habilidades interpersonales"
   },
   "content": {
-    "name": "",
-    "headline": "",
-    "about": "",
-    "education": {},
+    "name": "Jane Doe",
+    "headline": "Titular de ejemplo",
+    "about": "Un breve texto de presentación.",
+    "education": {
+      "edu-1": {
+        "title": "Grado en Estudios de Ejemplo",
+        "institution": "Universidad de Ejemplo"
+      }
+    },
     "experience": {},
     "skills": {
       "technical": [],
