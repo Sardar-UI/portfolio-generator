@@ -73,6 +73,7 @@ python project.py --lang en --preset career --out site
 | `--out` | Output folder (default: `site`) |
 
 Run `python project.py --help` for the full list.
+
 To use your own data, edit `data/profile.json` and the `content` block in `data/<lang>.json`.
 
 ### Run the tests
