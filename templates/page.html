@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="{{ lang }}" dir="{{ 'rtl' if rtl else 'ltr' }}">
+<head>
+  <meta charset="utf-8">
+  <meta name="google" content="notranslate">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{{ data.name or "Portfolio" }}</title>
+  {% include "_fonts.html" %}
+  <style>{{ css }}
+{{ page_css|safe }}</style>
+</head>
+<body class="pf">
+{% include "_toolbar.html" %}
+<main class="pg">
+
+  <header class="hero">
+    <div class="avatar" aria-hidden="true">{{ (data.name or "?")[0]|upper }}</div>
+    <div class="hero-text">
+      <h1>{{ data.name }}</h1>
+      {% if data.headline %}<p class="headline">{{ data.headline }}</p>{% endif %}
+      {% if data.location and data.location.country %}<p class="where">{{ data.location.country }}</p>{% endif %}
+    </div>
+  </header>
+
+  {% for section in sections %}
+  <section class="card sec-{{ section }}">
+    <h2>{{ ui[section] }}</h2>
+
+    {% if section == "about" %}
+      <p class="about">{{ data.about }}</p>
+
+    {% elif section == "experience" %}
+      <div class="timeline">
+        {% for item in entries.experience %}
+        <article class="entry">
+          <div class="entry-head">
+            <h3>{{ item.role }}</h3>
+            <span class="period">{{ item.period }}</span>
+          </div>
+          <p class="entry-sub">{{ item.organization }}</p>
+          {% if item.bullets %}
+            <ul>{% for line in item.bullets %}<li>{{ line }}</li>{% endfor %}</ul>
+          {% endif %}
+        </article>
+        {% endfor %}
+      </div>
+
+    {% elif section == "education" %}
+      <div class="timeline">
+        {% for item in entries.education %}
+        <article class="entry">
+          <div class="entry-head">
+            <h3>{{ item.title }}</h3>
+            <span class="period">{{ item.period }}</span>
+          </div>
+          <p class="entry-sub">{{ item.institution }}</p>
+        </article>
+        {% endfor %}
+      </div>
+
+    {% elif section == "skills" %}
+      {% if data.skills.technical %}
+        <h3 class="sub">{{ ui.technical_skills }}</h3>
+        <ul class="chips">{% for skill in data.skills.technical %}<li>{{ skill }}</li>{% endfor %}</ul>
+      {% endif %}
+      {% if data.skills.interpersonal %}
+        <h3 class="sub">{{ ui.interpersonal_skills }}</h3>
+        <ul class="chips soft">{% for skill in data.skills.interpersonal %}<li>{{ skill }}</li>{% endfor %}</ul>
+      {% endif %}
+
+    {% elif section == "languages" %}
+      <ul class="langs">
+        {% for item in data.languages %}
+          <li><span>{{ item.code }}</span><b>{{ item.cefr }}</b></li>
+        {% endfor %}
+      </ul>
+
+    {% elif section == "contact" %}
+      <ul class="links">
+        {% for key, value in data.contact.items() if value %}
+          <li><span>{{ key|capitalize }}</span>
+            {% if key == "email" %}<a href="mailto:{{ value }}">{{ value }}</a>
+            {% elif value.startswith("http") %}<a href="{{ value }}" rel="noopener">{{ value }}</a>
+            {% else %}<a href="https://{{ value }}" rel="noopener">{{ value }}</a>{% endif %}
+          </li>
+        {% endfor %}
+      </ul>
+    {% endif %}
+  </section>
+  {% endfor %}
+
+</main>
+</body>
+</html>

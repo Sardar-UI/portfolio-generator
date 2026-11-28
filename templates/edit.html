@@ -1,0 +1,110 @@
+{% extends "layout.html" %}
+{% block content %}
+<h1>Your profile</h1>
+
+<nav class="lang-tabs" aria-label="Profile language">
+  {% for code in languages %}
+    <a href="{{ url_for('edit', lang=code) }}" class="{{ 'active' if code == lang }}">
+      {{ names[code] }}{% if code in saved_langs %} ✓{% endif %}
+    </a>
+  {% endfor %}
+</nav>
+<p class="hint">You are editing the <strong>{{ names[lang] }}</strong> version. Write the texts in this language; dates, contacts and language levels are shared as a starting point.</p>
+
+{% set sources = saved_langs|reject("equalto", lang)|list %}
+{% if sources %}
+<form method="get" class="translate-bar">
+  <input type="hidden" name="lang" value="{{ lang }}">
+  <label>Translate a draft from
+    <select name="translate_from">
+      {% for code in sources %}<option value="{{ code }}">{{ names[code] }}</option>{% endfor %}
+    </select>
+  </label>
+  <button type="submit" class="btn btn-ghost">Translate to {{ names[lang] }}</button>
+</form>
+{% endif %}
+
+<form method="post">
+  <input type="hidden" name="lang" value="{{ lang }}">
+
+  <fieldset>
+    <legend>Basics</legend>
+    <label>Name <input dir="auto" name="name" value="{{ form.get('name', '') }}" placeholder="{{ ref.get('name', '') }}" required></label>
+    <label>Headline <input dir="auto" name="headline" value="{{ form.get('headline', '') }}" placeholder="{{ ref.get('headline', '') }}"></label>
+    <label>About <textarea dir="auto" name="about" rows="4" placeholder="{{ ref.get('about', '') }}">{{ form.get('about', '') }}</textarea></label>
+  </fieldset>
+
+  <fieldset>
+    <legend>Contact and location</legend>
+    <label>Email <input name="email" value="{{ form.get('email', '') }}"></label>
+    <label>GitHub <input name="github" value="{{ form.get('github', '') }}"></label>
+    <label>LinkedIn <input name="linkedin" value="{{ form.get('linkedin', '') }}"></label>
+    <label>Website <input name="website" value="{{ form.get('website', '') }}"></label>
+    <label>Country <input dir="auto" name="country" value="{{ form.get('country', '') }}"></label>
+    <label>Time zone <input name="timezone" placeholder="UTC+01:00" value="{{ form.get('timezone', '') }}"></label>
+  </fieldset>
+
+  {% for n in range(1, 4) %}
+  <fieldset>
+    <legend>Education {{ n }}</legend>
+    <label>Degree <input dir="auto" name="edu_title_{{ n }}" value="{{ form.get('edu_title_' ~ n, '') }}" placeholder="{{ ref.get('edu_title_' ~ n, '') }}"></label>
+    <label>Institution <input dir="auto" name="edu_institution_{{ n }}" value="{{ form.get('edu_institution_' ~ n, '') }}" placeholder="{{ ref.get('edu_institution_' ~ n, '') }}"></label>
+    <label>Start (YYYY-MM) <input name="edu_start_{{ n }}" value="{{ form.get('edu_start_' ~ n, '') }}"></label>
+    <label>End (leave empty if ongoing) <input name="edu_end_{{ n }}" value="{{ form.get('edu_end_' ~ n, '') }}"></label>
+  </fieldset>
+  {% endfor %}
+
+  {% for n in range(1, 4) %}
+  <fieldset>
+    <legend>Experience {{ n }}</legend>
+    <label>Role <input dir="auto" name="exp_role_{{ n }}" value="{{ form.get('exp_role_' ~ n, '') }}" placeholder="{{ ref.get('exp_role_' ~ n, '') }}"></label>
+    <label>Organization <input dir="auto" name="exp_organization_{{ n }}" value="{{ form.get('exp_organization_' ~ n, '') }}" placeholder="{{ ref.get('exp_organization_' ~ n, '') }}"></label>
+    <label>Start (YYYY-MM) <input name="exp_start_{{ n }}" value="{{ form.get('exp_start_' ~ n, '') }}"></label>
+    <label>End (leave empty if ongoing) <input name="exp_end_{{ n }}" value="{{ form.get('exp_end_' ~ n, '') }}"></label>
+    <label>Summary (one achievement per line) <textarea dir="auto" name="exp_summary_{{ n }}" rows="4" placeholder="{{ ref.get('exp_summary_' ~ n, '') }}">{{ form.get('exp_summary_' ~ n, '') }}</textarea></label>
+  </fieldset>
+  {% endfor %}
+
+  <fieldset>
+    <legend>Skills (separate with commas)</legend>
+    <label>Technical <textarea dir="auto" name="technical" rows="2" placeholder="{{ ref.get('technical', '') }}">{{ form.get('technical', '') }}</textarea></label>
+    <label>Interpersonal <textarea dir="auto" name="interpersonal" rows="2" placeholder="{{ ref.get('interpersonal', '') }}">{{ form.get('interpersonal', '') }}</textarea></label>
+  </fieldset>
+
+  {% for n in range(1, 4) %}
+  <fieldset>
+    <legend>Language {{ n }}</legend>
+    <label>Language <input dir="auto" name="lang_code_{{ n }}" value="{{ form.get('lang_code_' ~ n, '') }}" placeholder="{{ ref.get('lang_code_' ~ n, '') }}"></label>
+    <label>Level
+      <select name="lang_cefr_{{ n }}">
+        <option value="">-</option>
+        {% for level in ["A1", "A2", "B1", "B2", "C1", "C2"] %}
+          <option value="{{ level }}" {{ 'selected' if form.get('lang_cefr_' ~ n) == level else '' }}>{{ level }}</option>
+        {% endfor %}
+      </select>
+    </label>
+  </fieldset>
+  {% endfor %}
+
+  <fieldset>
+    <legend>Page settings</legend>
+    <label>Layout
+      <select name="preset">
+        {% for preset in ["career", "academic"] %}
+          <option value="{{ preset }}" {{ 'selected' if form.get('preset', 'career') == preset else '' }}>{{ preset }}</option>
+        {% endfor %}
+      </select>
+    </label>
+    <label>Theme
+      <select name="theme">
+        {% for name in themes %}
+          <option value="{{ name }}" {{ 'selected' if form.get('theme') == name else '' }}>{{ name }}</option>
+        {% endfor %}
+      </select>
+    </label>
+    <label><input type="checkbox" name="is_public" value="1" style="display:inline;width:auto" {{ 'checked' if form.get('is_public') else '' }}> Make my page public</label>
+  </fieldset>
+
+  <button type="submit">Save {{ names[lang] }} version</button>
+</form>
+{% endblock %}

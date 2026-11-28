@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="{{ lang }}" dir="{{ 'rtl' if rtl else 'ltr' }}">
+<head>
+  <meta charset="utf-8">
+  <meta name="google" content="notranslate">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{{ data.name or "CV" }}</title>
+  {% include "_fonts.html" %}
+  <style>{{ css }}
+{{ page_css|safe }}
+{{ cv_css|safe }}</style>
+</head>
+<body class="cv-body">
+{% include "_toolbar.html" %}
+{% set cvt = toolbar.cv if toolbar else {} %}
+<div class="sheet side">
+
+  <aside class="s-side">
+    <div class="s-avatar" aria-hidden="true">{{ (data.name or "?")[0]|upper }}</div>
+    <h1>{{ data.name }}</h1>
+    {% if data.headline %}<p class="s-headline">{{ data.headline }}</p>{% endif %}
+
+    {% set contact_items = data.contact.items()|selectattr(1)|list %}
+    {% if contact_items or (data.location and data.location.country) %}
+    <h2>{{ cvt.contact or ui.contact }}</h2>
+    <ul class="s-list">
+      {% if data.location and data.location.country %}<li><span>{{ data.location.country }}</span></li>{% endif %}
+      {% for key, value in contact_items %}<li><small>{{ key|capitalize }}</small><span>{{ value }}</span></li>{% endfor %}
+    </ul>
+    {% endif %}
+
+    {% if data.languages %}
+    <h2>{{ ui.languages }}</h2>
+    <ul class="s-list">
+      {% for item in data.languages %}
+        <li><span>{{ item.code }}</span>{% if item.cefr %}<small>{{ cvt.levels[item.cefr] if cvt and cvt.levels else item.cefr }} · {{ item.cefr }}</small>{% endif %}</li>
+      {% endfor %}
+    </ul>
+    {% endif %}
+
+    {% if data.skills.technical %}
+    <h2>{{ ui.technical_skills }}</h2>
+    <ul class="s-chips">{% for skill in data.skills.technical %}<li>{{ skill }}</li>{% endfor %}</ul>
+    {% endif %}
+    {% if data.skills.interpersonal %}
+    <h2>{{ ui.interpersonal_skills }}</h2>
+    <ul class="s-chips">{% for skill in data.skills.interpersonal %}<li>{{ skill }}</li>{% endfor %}</ul>
+    {% endif %}
+  </aside>
+
+  <div class="s-main">
+    {% if data.about %}
+    <section><h2>{{ cvt.summary or ui.about }}</h2><p>{{ data.about }}</p></section>
+    {% endif %}
+
+    {% if entries.experience %}
+    <section>
+      <h2>{{ ui.experience }}</h2>
+      {% for item in entries.experience %}
+      <article class="s-entry">
+        <div class="s-row"><strong>{{ item.role }}</strong><span>{{ item.period }}</span></div>
+        <p class="s-org">{{ item.organization }}</p>
+        {% if item.bullets %}<ul>{% for line in item.bullets %}<li>{{ line }}</li>{% endfor %}</ul>{% endif %}
+      </article>
+      {% endfor %}
+    </section>
+    {% endif %}
+
+    {% if entries.education %}
+    <section>
+      <h2>{{ ui.education }}</h2>
+      {% for item in entries.education %}
+      <article class="s-entry">
+        <div class="s-row"><strong>{{ item.title }}</strong><span>{{ item.period }}</span></div>
+        <p class="s-org">{{ item.institution }}</p>
+      </article>
+      {% endfor %}
+    </section>
+    {% endif %}
+  </div>
+
+</div>
+</body>
+</html>

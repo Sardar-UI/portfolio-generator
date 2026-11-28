@@ -1,0 +1,82 @@
+{
+  "ui": {
+    "about": "Sobre mí",
+    "experience": "Experiencia",
+    "education": "Formación",
+    "skills": "Habilidades",
+    "languages": "Idiomas",
+    "contact": "Contacto",
+    "research": "Investigación",
+    "present": "Actualidad",
+    "technical_skills": "Habilidades técnicas",
+    "interpersonal_skills": "Habilidades interpersonales"
+  },
+  "content": {
+    "name": "",
+    "headline": "",
+    "about": "",
+    "education": {},
+    "experience": {},
+    "skills": {
+      "technical": [],
+      "interpersonal": []
+    }
+  },
+  "site": {
+    "eyebrow": "Generador de portafolio",
+    "title": "Presenta tu experiencia como tú quieras",
+    "subtitle": "Introduce tus datos una sola vez y obtén una página de portafolio moderna y limpia, en tu idioma, tema y diseño.",
+    "cta_start": "Empezar mi perfil",
+    "cta_login": "Ya tengo una cuenta",
+    "cta_continue": "Seguir editando",
+    "preview_name": "Jane Doe",
+    "preview_role": "Analista de producto",
+    "f1_title": "Tu historia, tu idioma",
+    "f1_text": "Escribe tu perfil en inglés, persa, francés o español y elige un diseño profesional o académico.",
+    "f2_title": "Temas a tu medida",
+    "f2_text": "Elige un tema y toda la página lo sigue.",
+    "f3_title": "Un enlace para compartir",
+    "f3_text": "Publica tu página en tu propia dirección cuando estés listo, o mantenla privada.",
+    "nav_edit": "Editar perfil",
+    "nav_page": "Mi página",
+    "nav_logout": "Cerrar sesión",
+    "nav_login": "Iniciar sesión",
+    "nav_register": "Empezar",
+    "login_title": "Bienvenido de nuevo",
+    "login_sub": "Inicia sesión para seguir editando tu perfil.",
+    "username": "Nombre de usuario",
+    "password": "Contraseña",
+    "login_button": "Iniciar sesión",
+    "to_register": "¿Eres nuevo? Crea una cuenta",
+    "register_title": "Crea tu cuenta",
+    "register_sub": "Solo lleva unos segundos. Después podrás crear tu perfil.",
+    "register_button": "Crear cuenta",
+    "to_login": "¿Ya tienes cuenta? Inicia sesión"
+  },
+  "cv": {
+    "download": "Descargar CV",
+    "style": "Estilo",
+    "language": "Idioma",
+    "classic": "Formal (una columna)",
+    "sidebar": "Columna lateral",
+    "classic_hint": "Diseño sobrio para reclutadores",
+    "sidebar_hint": "Panel de color con contacto y habilidades",
+    "open": "Abrir CV",
+    "print": "Imprimir / Guardar como PDF",
+    "back": "Volver a mi página",
+    "edit": "Editar perfil",
+    "summary": "Perfil",
+    "contact": "Contacto",
+    "technical": "Técnicas",
+    "interpersonal": "Interpersonales",
+    "fallback_note": "Aún no hay versión en este idioma. Los títulos están traducidos; tu texto se muestra tal como lo escribiste.",
+    "levels": {
+      "A1": "Principiante",
+      "A2": "Elemental",
+      "B1": "Intermedio",
+      "B2": "Intermedio alto",
+      "C1": "Avanzado",
+      "C2": "Dominio"
+    }
+  }
+}

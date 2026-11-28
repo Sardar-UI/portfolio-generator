@@ -1,0 +1,93 @@
+/* ===== CV sheets (A4). Always light, whatever the page theme is ===== */
+body.cv-body { background: #e6e8ee; color: #111; }
+.cv-body .bar { background: rgba(255, 255, 255, 0.92); border-color: #d9dbe3; }
+.cv-body .bar-langs a, .cv-body .bar-styles a, .cv-body .bar-link { color: #555; border-color: #d0d3dc; }
+.cv-body .bar-link { border: 0; }
+.cv-body .bar-langs a:hover, .cv-body .bar-styles a:hover, .cv-body .bar-link:hover { color: #111; }
+.cv-body .bar-note { color: #6b6f7b; }
+
+.sheet {
+  --cv-accent: var(--accent);
+  width: 210mm; min-height: 297mm; margin: 1.5rem auto 3rem;
+  background: #fff; color: #111; box-shadow: 0 12px 40px rgba(20, 24, 40, 0.18);
+  font-size: 10.5pt; line-height: 1.45;
+}
+.sheet ul { margin: 0.25rem 0 0; }
+.sheet p { margin: 0; }
+.sheet h1, .sheet h2, .sheet h3 { color: inherit; }
+
+/* ---------- Formal, one column ---------- */
+.classic { padding: 14mm 17mm; font-family: "Times New Roman", "Vazirmatn", Georgia, serif; }
+[dir="rtl"] .classic { font-family: "Vazirmatn", Tahoma, sans-serif; font-size: 10pt; }
+.c-head { text-align: center; margin-bottom: 0.7rem; }
+.c-head h1 { margin: 0; font-size: 19pt; letter-spacing: 0.06em; text-transform: uppercase; }
+[dir="rtl"] .c-head h1 { letter-spacing: 0; text-transform: none; }
+.c-headline { margin-top: 0.15rem; font-style: italic; }
+.c-contact { margin-top: 0.3rem; font-size: 9.5pt; color: #333; }
+.c-sec { margin-top: 0.9rem; }
+.c-sec h2 {
+  margin: 0 0 0.35rem; padding-bottom: 0.1rem; font-size: 11pt; letter-spacing: 0.05em;
+  text-transform: uppercase; border-bottom: 1.2px solid #111;
+}
+[dir="rtl"] .c-sec h2 { letter-spacing: 0; text-transform: none; font-size: 11.5pt; }
+.c-entry { margin-bottom: 0.65rem; break-inside: avoid; }
+.c-row { display: flex; justify-content: space-between; gap: 1rem; align-items: baseline; }
+.c-row span { white-space: nowrap; }
+.c-role { font-style: italic; }
+.classic ul { padding-inline-start: 1.3rem; }
+.classic li { margin: 0.12rem 0; }
+
+/* ---------- Sidebar ---------- */
+.side {
+  display: grid; grid-template-columns: 34% 1fr;
+  font-family: "Inter", "Vazirmatn", system-ui, sans-serif;
+}
+[dir="rtl"] .side { font-family: "Vazirmatn", Tahoma, sans-serif; font-size: 10pt; }
+.s-side {
+  padding: 14mm 8mm; background: color-mix(in srgb, var(--cv-accent) 13%, #fff);
+  border-inline-end: 1px solid color-mix(in srgb, var(--cv-accent) 25%, #fff);
+}
+.s-avatar {
+  width: 26mm; height: 26mm; border-radius: 50%; margin: 0 auto 0.7rem;
+  display: grid; place-items: center; font-size: 26pt; font-weight: 700; color: #fff; background: var(--cv-accent);
+}
+.s-side h1 { margin: 0; text-align: center; font-size: 14pt; line-height: 1.25; }
+.s-headline { margin-top: 0.3rem; text-align: center; font-size: 9pt; color: #444; }
+.s-side h2, .s-main h2 {
+  margin: 1.2rem 0 0.45rem; font-size: 10.5pt; color: var(--cv-accent);
+  padding-bottom: 0.15rem; border-bottom: 1.5px solid var(--cv-accent);
+}
+.s-list { list-style: none; padding: 0; display: grid; gap: 0.35rem; font-size: 9.5pt; }
+.s-list li { display: grid; word-break: break-word; }
+.s-list small { color: #555; font-size: 8pt; }
+.s-chips { list-style: none; padding: 0; display: flex; flex-wrap: wrap; gap: 0.3rem; }
+.s-chips li {
+  padding: 0.12rem 0.55rem; border-radius: 4px; font-size: 8.5pt; color: #fff;
+  background: color-mix(in srgb, var(--cv-accent) 85%, #000);
+}
+.s-main { padding: 14mm 11mm; }
+.s-main > section:first-child h2 { margin-top: 0; }
+.s-entry { margin-bottom: 0.75rem; break-inside: avoid; }
+.s-row { display: flex; justify-content: space-between; gap: 1rem; align-items: baseline; }
+.s-row strong { font-size: 10.5pt; }
+.s-row span { color: #555; font-size: 9pt; white-space: nowrap; }
+.s-org { color: #444; }
+.side ul:not(.s-list):not(.s-chips) { padding-inline-start: 1.2rem; }
+
+/* ---------- Narrow screens: show the sheet scaled, not cut ---------- */
+@media screen and (max-width: 840px) {
+  .sheet { width: 100%; min-height: 0; margin: 0; box-shadow: none; }
+  .side { grid-template-columns: 1fr; }
+}
+
+/* ---------- Print / Save as PDF ---------- */
+@page { size: A4; margin: 0; }
+@media print {
+  .no-print { display: none !important; }
+  body.cv-body { background: #fff; }
+  .sheet { margin: 0; width: 210mm; min-height: 297mm; box-shadow: none; }
+  * { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+}
+
+/* active pills stay readable on the light CV bar */
+.cv-body .bar-langs a.active, .cv-body .bar-styles a.active { color: #fff; border-color: var(--accent); }

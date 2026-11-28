@@ -1,0 +1,53 @@
+{% extends "layout.html" %}
+{% block main_class %}landing{% endblock %}
+{% block content %}
+<section class="hero">
+  <div class="hero-copy">
+    <span class="eyebrow">{{ t.eyebrow }}</span>
+    <h1>{{ t.title }}</h1>
+    <p>{{ t.subtitle }}</p>
+    <div class="hero-actions">
+      {% if session.username %}
+        <a class="btn" href="{{ url_for('edit') }}">{{ t.cta_continue }}</a>
+        <a class="btn btn-ghost" href="{{ url_for('public_page', username=session.username) }}">{{ t.nav_page }}</a>
+      {% else %}
+        <a class="btn" href="{{ url_for('register') }}">{{ t.cta_start }}</a>
+        <a class="btn btn-ghost" href="{{ url_for('login') }}">{{ t.cta_login }}</a>
+      {% endif %}
+    </div>
+  </div>
+
+  <div class="hero-art" aria-hidden="true">
+    <div class="mock">
+      <div class="mock-head">
+        <span class="avatar"></span>
+        <div>
+          <strong>{{ t.preview_name }}</strong>
+          <span class="mock-role">{{ t.preview_role }}</span>
+        </div>
+      </div>
+      <i></i><i></i><i class="short"></i>
+      <div class="mock-chips"><span>Python</span><span>SQL</span><span>B2</span></div>
+      <div class="mock-block"><i></i><i class="short"></i></div>
+    </div>
+  </div>
+</section>
+
+<section class="features">
+  <article class="feature">
+    <span class="feature-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.5 2.7 3.8 5.7 3.8 9s-1.3 6.3-3.8 9c-2.5-2.7-3.8-5.7-3.8-9S9.5 5.7 12 3z"/></svg></span>
+    <h3>{{ t.f1_title }}</h3>
+    <p>{{ t.f1_text }}</p>
+  </article>
+  <article class="feature">
+    <span class="feature-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l9 5-9 5-9-5 9-5z"/><path d="M3 13l9 5 9-5"/></svg></span>
+    <h3>{{ t.f2_title }}</h3>
+    <p>{{ t.f2_text }}</p>
+  </article>
+  <article class="feature">
+    <span class="feature-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M10 14a4 4 0 0 0 5.7 0l3-3a4 4 0 0 0-5.7-5.7l-1 1"/><path d="M14 10a4 4 0 0 0-5.7 0l-3 3a4 4 0 0 0 5.7 5.7l1-1"/></svg></span>
+    <h3>{{ t.f3_title }}</h3>
+    <p>{{ t.f3_text }}</p>
+  </article>
+</section>
+{% endblock %}

@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="{{ lang }}" dir="{{ 'rtl' if rtl else 'ltr' }}">
+<head>
+  <meta charset="utf-8">
+  <meta name="google" content="notranslate">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{{ data.name or "CV" }}</title>
+  {% include "_fonts.html" %}
+  <style>{{ css }}
+{{ page_css|safe }}
+{{ cv_css|safe }}</style>
+</head>
+<body class="cv-body">
+{% include "_toolbar.html" %}
+{% set cvt = toolbar.cv if toolbar else {} %}
+<div class="sheet classic">
+
+  <header class="c-head">
+    <h1>{{ data.name }}</h1>
+    {% if data.headline %}<p class="c-headline">{{ data.headline }}</p>{% endif %}
+    <p class="c-contact">
+      {% set bits = [] %}
+      {% if data.location and data.location.country %}{% set _ = bits.append(data.location.country) %}{% endif %}
+      {% for key, value in data.contact.items() if value %}{% set _ = bits.append(value) %}{% endfor %}
+      {{ bits|join(" | ") }}
+    </p>
+  </header>
+
+  {% if data.about %}
+  <section class="c-sec">
+    <h2>{{ cvt.summary or ui.about }}</h2>
+    <p>{{ data.about }}</p>
+  </section>
+  {% endif %}
+
+  {% if entries.experience %}
+  <section class="c-sec">
+    <h2>{{ ui.experience }}</h2>
+    {% for item in entries.experience %}
+    <article class="c-entry">
+      <div class="c-row"><strong>{{ item.organization }}</strong><span>{{ item.period }}</span></div>
+      <p class="c-role">{{ item.role }}</p>
+      {% if item.bullets %}<ul>{% for line in item.bullets %}<li>{{ line }}</li>{% endfor %}</ul>{% endif %}
+    </article>
+    {% endfor %}
+  </section>
+  {% endif %}
+
+  {% if entries.education %}
+  <section class="c-sec">
+    <h2>{{ ui.education }}</h2>
+    {% for item in entries.education %}
+    <article class="c-entry">
+      <div class="c-row"><strong>{{ item.institution }}</strong><span>{{ item.period }}</span></div>
+      <p class="c-role">{{ item.title }}</p>
+    </article>
+    {% endfor %}
+  </section>
+  {% endif %}
+
+  {% if data.skills.technical or data.skills.interpersonal %}
+  <section class="c-sec">
+    <h2>{{ ui.skills }}</h2>
+    {% if data.skills.technical %}<p><strong>{{ ui.technical_skills }}:</strong> {{ data.skills.technical|join(", ") }}</p>{% endif %}
+    {% if data.skills.interpersonal %}<p><strong>{{ ui.interpersonal_skills }}:</strong> {{ data.skills.interpersonal|join(", ") }}</p>{% endif %}
+  </section>
+  {% endif %}
+
+  {% if data.languages %}
+  <section class="c-sec">
+    <h2>{{ ui.languages }}</h2>
+    <p>
+      {% for item in data.languages %}{{ item.code }}{% if item.cefr %} — {{ cvt.levels[item.cefr] if cvt and cvt.levels else item.cefr }} ({{ item.cefr }}){% endif %}{{ "; " if not loop.last }}{% endfor %}
+    </p>
+  </section>
+  {% endif %}
+
+</div>
+</body>
+</html>

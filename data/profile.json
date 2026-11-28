@@ -1,0 +1,19 @@
+{
+    "contact": {
+        "E-mail": "you@example.com",
+        "Github": "https://github.com/your-username",
+        "Linkedin": "",
+        "Phone Number": ""
+    },
+    "location": { "country": "", "timezone": "" },
+    "default_theme": "matte-black",
+    "languages": [],
+    "education": [
+    { "id": "edu-1", "start": "2018-09", "end": "2022-06" }
+    ],
+    "experience": [],
+    "sections": {
+        "career": ["about", "experience", "education", "skills", "languages", "contact"],
+        "academic": ["about", "education", "research", "experience", "skills", "languages", "contact"]
+    }
+}

@@ -1,0 +1,134 @@
+/* ===== My page (generated portfolio). Colours come from the theme: --bg --text --accent ===== */
+:root {
+  --surface: color-mix(in srgb, var(--text) 6%, var(--bg));
+  --border: color-mix(in srgb, var(--text) 15%, var(--bg));
+  --muted: color-mix(in srgb, var(--text) 62%, var(--bg));
+  --radius: 16px;
+}
+* { box-sizing: border-box; }
+body.pf, body.cv-body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--text);
+  font-family: "Inter", "Vazirmatn", system-ui, sans-serif;
+  line-height: 1.65;
+}
+[dir="rtl"] body { font-family: "Vazirmatn", "Inter", Tahoma, sans-serif; }
+
+/* ---- top bar (language, CV download) ---- */
+.bar {
+  position: sticky; top: 0; z-index: 20;
+  background: color-mix(in srgb, var(--bg) 88%, transparent);
+  backdrop-filter: blur(10px);
+  border-bottom: 1px solid var(--border);
+}
+.bar-inner {
+  max-width: 980px; margin: 0 auto; padding: 0.7rem 1.25rem;
+  display: flex; flex-wrap: wrap; gap: 0.8rem; align-items: center; justify-content: space-between;
+}
+.bar-langs, .bar-styles { display: flex; gap: 0.3rem; flex-wrap: wrap; }
+.bar-langs a, .bar-styles a {
+  padding: 0.3rem 0.8rem; border-radius: 999px; border: 1px solid var(--border);
+  color: var(--muted); text-decoration: none; font-size: 0.88rem;
+}
+.bar-langs a:hover, .bar-styles a:hover { color: var(--text); }
+.bar-langs a.active, .bar-styles a.active { background: var(--accent); border-color: var(--accent); color: #fff; }
+.bar-langs a.empty:not(.active) { opacity: 0.6; }
+.bar-actions { display: flex; gap: 0.7rem; align-items: center; flex-wrap: wrap; position: relative; }
+.bar-link { color: var(--muted); text-decoration: none; font-size: 0.9rem; }
+.bar-link:hover { color: var(--text); }
+.bar-btn {
+  display: inline-block; cursor: pointer; font: inherit; font-size: 0.9rem; font-weight: 600;
+  padding: 0.45rem 1rem; border: 0; border-radius: 999px;
+  background: var(--accent); color: #fff; list-style: none;
+}
+.bar-btn::-webkit-details-marker { display: none; }
+.bar-btn:hover { filter: brightness(1.1); }
+.bar-note {
+  max-width: 980px; margin: 0 auto; padding: 0 1.25rem 0.7rem;
+  color: var(--muted); font-size: 0.85rem;
+}
+.dl { position: relative; }
+.dl-panel {
+  position: absolute; inset-inline-end: 0; top: calc(100% + 0.5rem); width: min(320px, 86vw);
+  padding: 1rem; display: grid; gap: 0.6rem;
+  background: var(--bg); border: 1px solid var(--border); border-radius: var(--radius);
+  box-shadow: 0 24px 60px rgba(0, 0, 0, 0.35);
+}
+.dl-title { margin: 0; font-size: 0.8rem; color: var(--muted); text-transform: uppercase; letter-spacing: 0.06em; }
+.dl-option {
+  display: flex; gap: 0.7rem; align-items: flex-start; padding: 0.6rem 0.7rem; cursor: pointer;
+  border: 1px solid var(--border); border-radius: 12px;
+}
+.dl-option:has(input:checked) { border-color: var(--accent); background: color-mix(in srgb, var(--accent) 12%, transparent); }
+.dl-option small { display: block; color: var(--muted); font-size: 0.8rem; }
+.dl-panel .bar-btn { width: 100%; text-align: center; }
+
+/* ---- page ---- */
+.pg { max-width: 860px; margin: 0 auto; padding: 2.2rem 1.25rem 4rem; display: grid; gap: 1.1rem; }
+
+.hero {
+  position: relative; overflow: hidden;
+  display: flex; gap: 1.4rem; align-items: center;
+  padding: 2rem; border: 1px solid var(--border); border-radius: calc(var(--radius) + 6px);
+  background:
+    radial-gradient(ellipse 60% 120% at 0% 0%, color-mix(in srgb, var(--accent) 24%, transparent), transparent 70%),
+    var(--surface);
+}
+.avatar {
+  flex: none; width: 84px; height: 84px; border-radius: 50%;
+  display: grid; place-items: center; font-size: 2.2rem; font-weight: 700; color: #fff;
+  background: linear-gradient(135deg, var(--accent), color-mix(in srgb, var(--accent) 45%, #ff7ab8));
+  box-shadow: 0 10px 30px color-mix(in srgb, var(--accent) 45%, transparent);
+}
+.hero h1 { margin: 0; font-size: clamp(1.7rem, 4vw, 2.4rem); line-height: 1.2; letter-spacing: -0.02em; }
+.headline { margin: 0.35rem 0 0; font-size: 1.1rem; color: var(--muted); }
+.where { margin: 0.5rem 0 0; font-size: 0.9rem; color: var(--accent); font-weight: 600; }
+
+.card {
+  padding: 1.5rem 1.6rem; border: 1px solid var(--border); border-radius: var(--radius); background: var(--surface);
+}
+.card h2 {
+  margin: 0 0 1rem; font-size: 0.8rem; letter-spacing: 0.1em; text-transform: uppercase; color: var(--accent);
+}
+[dir="rtl"] .card h2 { letter-spacing: 0; font-size: 0.95rem; }
+.about { margin: 0; font-size: 1.05rem; white-space: pre-line; }
+
+.timeline { display: grid; gap: 1.3rem; border-inline-start: 2px solid var(--border); padding-inline-start: 1.3rem; margin-inline-start: 0.3rem; }
+.entry { position: relative; }
+.entry::before {
+  content: ""; position: absolute; inset-inline-start: calc(-1.3rem - 7px); top: 0.55rem;
+  width: 12px; height: 12px; border-radius: 50%; background: var(--accent); border: 3px solid var(--surface);
+}
+.entry-head { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 0.2rem 1rem; align-items: baseline; }
+.entry h3 { margin: 0; font-size: 1.05rem; }
+.period { color: var(--muted); font-size: 0.88rem; white-space: nowrap; }
+.entry-sub { margin: 0.1rem 0 0; color: var(--muted); }
+.entry ul { margin: 0.6rem 0 0; padding-inline-start: 1.2rem; }
+.entry li { margin: 0.2rem 0; }
+
+.sub { margin: 1rem 0 0.5rem; font-size: 0.95rem; }
+.sub:first-of-type { margin-top: 0; }
+.chips { display: flex; flex-wrap: wrap; gap: 0.45rem; list-style: none; margin: 0; padding: 0; }
+.chips li {
+  padding: 0.3rem 0.8rem; border-radius: 999px; font-size: 0.9rem;
+  background: color-mix(in srgb, var(--accent) 16%, transparent);
+  border: 1px solid color-mix(in srgb, var(--accent) 35%, transparent);
+}
+.chips.soft li { background: transparent; border-color: var(--border); color: var(--muted); }
+
+.langs, .links { list-style: none; margin: 0; padding: 0; display: grid; gap: 0.5rem; }
+.langs li, .links li {
+  display: flex; justify-content: space-between; gap: 1rem; padding: 0.6rem 0.9rem;
+  border: 1px solid var(--border); border-radius: 12px;
+}
+.langs b { color: var(--accent); }
+.links span { color: var(--muted); }
+.links a { color: var(--text); text-decoration: none; word-break: break-all; }
+.links a:hover { color: var(--accent); }
+
+@media (max-width: 560px) {
+  .hero { flex-direction: column; align-items: flex-start; padding: 1.5rem; }
+  .card { padding: 1.2rem; }
+  .bar-inner { padding: 0.6rem 1rem; }
+}

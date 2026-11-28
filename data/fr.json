@@ -1,0 +1,82 @@
+{
+  "ui": {
+    "about": "À propos",
+    "experience": "Expérience",
+    "education": "Formation",
+    "skills": "Compétences",
+    "languages": "Langues",
+    "contact": "Contact",
+    "research": "Recherche",
+    "present": "Présent",
+    "technical_skills": "Compétences techniques",
+    "interpersonal_skills": "Compétences interpersonnelles"
+  },
+  "content": {
+    "name": "",
+    "headline": "",
+    "about": "",
+    "education": {},
+    "experience": {},
+    "skills": {
+      "technical": [],
+      "interpersonal": []
+    }
+  },
+  "site": {
+    "eyebrow": "Générateur de portfolio",
+    "title": "Présentez votre parcours comme vous le souhaitez",
+    "subtitle": "Renseignez vos informations une seule fois et obtenez une page de portfolio moderne et soignée, dans votre langue, votre thème et votre mise en page.",
+    "cta_start": "Commencer mon profil",
+    "cta_login": "J'ai déjà un compte",
+    "cta_continue": "Continuer la modification",
+    "preview_name": "Jane Doe",
+    "preview_role": "Analyste produit",
+    "f1_title": "Votre histoire, votre langue",
+    "f1_text": "Rédigez votre profil en anglais, persan, français ou espagnol et choisissez une mise en page carrière ou académique.",
+    "f2_title": "Des thèmes à votre image",
+    "f2_text": "Choisissez un thème et toute la page s'y adapte.",
+    "f3_title": "Un lien à partager",
+    "f3_text": "Publiez votre page à votre propre adresse quand vous êtes prêt, ou gardez-la privée.",
+    "nav_edit": "Modifier le profil",
+    "nav_page": "Ma page",
+    "nav_logout": "Déconnexion",
+    "nav_login": "Connexion",
+    "nav_register": "Commencer",
+    "login_title": "Bon retour",
+    "login_sub": "Connectez-vous pour continuer à modifier votre profil.",
+    "username": "Nom d'utilisateur",
+    "password": "Mot de passe",
+    "login_button": "Se connecter",
+    "to_register": "Nouveau ici ? Créez un compte",
+    "register_title": "Créez votre compte",
+    "register_sub": "Cela ne prend que quelques secondes. Ensuite, vous pourrez créer votre profil.",
+    "register_button": "Créer le compte",
+    "to_login": "Déjà un compte ? Connectez-vous"
+  },
+  "cv": {
+    "download": "Télécharger le CV",
+    "style": "Style",
+    "language": "Langue",
+    "classic": "Formel (une colonne)",
+    "sidebar": "Colonne latérale",
+    "classic_hint": "Mise en page sobre pour les recruteurs",
+    "sidebar_hint": "Panneau coloré avec contact et compétences",
+    "open": "Ouvrir le CV",
+    "print": "Imprimer / Enregistrer en PDF",
+    "back": "Retour à ma page",
+    "edit": "Modifier le profil",
+    "summary": "Profil",
+    "contact": "Contact",
+    "technical": "Techniques",
+    "interpersonal": "Interpersonnelles",
+    "fallback_note": "Pas encore de version dans cette langue. Les titres sont traduits ; votre texte reste tel que vous l'avez écrit.",
+    "levels": {
+      "A1": "Débutant",
+      "A2": "Élémentaire",
+      "B1": "Intermédiaire",
+      "B2": "Intermédiaire supérieur",
+      "C1": "Avancé",
+      "C2": "Maîtrise"
+    }
+  }
+}

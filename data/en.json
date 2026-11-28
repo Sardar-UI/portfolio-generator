@@ -1,0 +1,87 @@
+{
+  "ui": {
+    "about": "About",
+    "experience": "Experience",
+    "education": "Education",
+    "skills": "Skills",
+    "languages": "Languages",
+    "contact": "Contact",
+    "research": "Research",
+    "present": "Present",
+    "technical_skills": "Technical skills",
+    "interpersonal_skills": "Interpersonal skills"
+  },
+  "content": {
+    "name": "Jane Doe",
+    "headline": "Sample headline",
+    "about": "A short intro paragraph.",
+    "education": {
+      "edu-1": {
+        "title": "BSc in Example Studies",
+        "institution": "Example University"
+      }
+    },
+    "experience": {},
+    "skills": {
+      "technical": [],
+      "interpersonal": []
+    }
+  },
+  "site": {
+    "eyebrow": "Portfolio generator",
+    "title": "Present your experience the way you want",
+    "subtitle": "Fill in your details once and get a clean, modern portfolio page in your own language, theme and layout.",
+    "cta_start": "Start building your profile",
+    "cta_login": "I already have an account",
+    "cta_continue": "Continue editing",
+    "preview_name": "Jane Doe",
+    "preview_role": "Product analyst",
+    "f1_title": "Your story, your language",
+    "f1_text": "Write your profile in English, Persian, French or Spanish and choose a career or academic layout.",
+    "f2_title": "Themes that fit you",
+    "f2_text": "Pick a theme and the whole page follows it.",
+    "f3_title": "One link to share",
+    "f3_text": "Publish your page at your own address when you are ready, or keep it private.",
+    "nav_edit": "Edit profile",
+    "nav_page": "My page",
+    "nav_logout": "Log out",
+    "nav_login": "Log in",
+    "nav_register": "Get started",
+    "login_title": "Welcome back",
+    "login_sub": "Log in to keep editing your profile.",
+    "username": "Username",
+    "password": "Password",
+    "login_button": "Log in",
+    "to_register": "New here? Create an account",
+    "register_title": "Create your account",
+    "register_sub": "It takes a few seconds. Then you can build your profile.",
+    "register_button": "Create account",
+    "to_login": "Already have an account? Log in"
+  },
+  "cv": {
+    "download": "Download CV",
+    "style": "Style",
+    "language": "Language",
+    "classic": "Formal (one column)",
+    "sidebar": "Sidebar (photo-style)",
+    "classic_hint": "Plain, recruiter-friendly layout",
+    "sidebar_hint": "Coloured side panel with contact and skills",
+    "open": "Open CV",
+    "print": "Print / Save as PDF",
+    "back": "Back to my page",
+    "edit": "Edit profile",
+    "summary": "Profile",
+    "contact": "Contact",
+    "technical": "Technical",
+    "interpersonal": "Interpersonal",
+    "fallback_note": "No version in this language yet. Headings are translated; your own text is shown as you wrote it.",
+    "levels": {
+      "A1": "Beginner",
+      "A2": "Elementary",
+      "B1": "Intermediate",
+      "B2": "Upper-intermediate",
+      "C1": "Advanced",
+      "C2": "Proficient"
+    }
+  }
+}

@@ -1,0 +1,20 @@
+# Python
+__pycache__/
+*.pyc
+.pytest_cache/
+venv/
+.venv/
+
+# Secrets
+.env
+
+# Local database & sessions
+*.db
+flask_session/
+
+# Generated output
+site/
+
+# Misc
+.DS_Store
+*.log

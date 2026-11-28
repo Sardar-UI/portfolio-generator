@@ -1,0 +1,39 @@
+{% if toolbar %}
+<div class="bar no-print">
+  <div class="bar-inner">
+    <div class="bar-langs" role="group">
+      {% for l in toolbar.langs %}
+        <a href="{{ l.url }}" class="{{ 'active' if l.active }}{{ '' if l.has else ' empty' }}" hreflang="{{ l.code }}">{{ l.name }}</a>
+      {% endfor %}
+    </div>
+    <div class="bar-actions">
+      {% if toolbar.cv_view %}
+        <a class="bar-link" href="{{ toolbar.page_url }}">&larr; {{ toolbar.cv.back }}</a>
+        <div class="bar-styles">
+          {% for s in toolbar.styles %}
+            <a href="{{ s.url }}" class="{{ 'active' if s.active }}" title="{{ s.hint }}">{{ s.label }}</a>
+          {% endfor %}
+        </div>
+        <button type="button" class="bar-btn" onclick="window.print()">{{ toolbar.cv.print }}</button>
+      {% else %}
+        {% if toolbar.edit_url %}<a class="bar-link" href="{{ toolbar.edit_url }}">{{ toolbar.cv.edit }}</a>{% endif %}
+        <details class="dl">
+          <summary class="bar-btn">{{ toolbar.cv.download }}</summary>
+          <form class="dl-panel" method="get" action="{{ toolbar.cv_action }}">
+            <input type="hidden" name="lang" value="{{ toolbar.lang }}">
+            <p class="dl-title">{{ toolbar.cv.style }}</p>
+            {% for s in toolbar.styles %}
+              <label class="dl-option">
+                <input type="radio" name="style" value="{{ s.code }}" {{ 'checked' if s.active }}>
+                <span><strong>{{ s.label }}</strong><small>{{ s.hint }}</small></span>
+              </label>
+            {% endfor %}
+            <button class="bar-btn" type="submit">{{ toolbar.cv.open }}</button>
+          </form>
+        </details>
+      {% endif %}
+    </div>
+  </div>
+  {% if toolbar.note %}<p class="bar-note">{{ toolbar.note }}</p>{% endif %}
+</div>
+{% endif %}
